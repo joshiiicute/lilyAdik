@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#ffd6e0;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:rgb(140, 154, 142);
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+video{
+width:200px;
+margin-bottom:10px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+margin:10px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.yes{
+background:#ff4d6d;
+color:white;
+}
+
+.no{
+background:#cccccc;
+position:relative;
+}
+
+#result{
+display:none;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-800px);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="question">
+
+<video src="reply-me-love.mp4" autoplay loop></video>
+<center><img src="hannah.gif" width="200"></center>
+<h2>Do you love me?</h2>
+
+<button class="yes" onclick="showLove()">Yes</button>
+<button class="no" onmouseover="moveButton(this)">No</button>
+
+</div>
+
+<div class="container" id="result">
+
+<video src="love-me.mp4" autoplay loop></video>
+<center><img src="cute.gif" width="200"></center>
+<h1>I knew it ❤️</h1>
+
+</div>
+
+<script>
+
+function showLove(){
+document.getElementById("question").style.display="none";
+document.getElementById("result").style.display="block";
+}
+
+function moveButton(button){
+button.style.position="absolute";
+button.style.top=Math.random()*400+"px";
+button.style.left=Math.random()*400+"px";
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="0";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+</body>
+</html>
